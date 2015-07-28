@@ -1,0 +1,75 @@
+h1. [[Home]] / How to create DrQueue releases
+
+h2. Pre-conditions
+
+* close all tickets belonging to the version you want to release
+* if releasing new versions: merge the specific branch to the master branch 
+
+h2. Preparation
+
+* add titles of closed tickets to the top of Changelog file:
+<pre>
+* Changes since 0.64.3:
+
+fixed bugs:
+#33: MIPS processor support in computer_info.linux.h
+#34: memory leaks in SWIG interface files
+.........
+
+added features:
+#35: script generator functions: single image / animation rendering
+#50: Set a higher value of maximum number of jobs
+.........
+</pre>
+* commit Changelog:
+<pre>
+git add Changelog
+git commit -m "add list of closed tickets since 0.64.3 to Changelog"
+</pre>
+* commit new version numbers in 'libdrqueue/common.h':
+<pre>
+#define VERSION_MAJOR  0
+#define VERSION_MINOR  64
+#define VERSION_PATCH  4
+#define VERSION_POST   0
+#define VERSION_PRE    0
+</pre>
+* add a tag:
+<pre>
+git tag -a 0.64.4c2 -m "second release candidate for version 0.64.4"
+</pre>
+* push sources and tags to remote repositories:
+<pre>
+git push drqueue-git master
+git push --tags drqueue-git master
+git push gitorious master
+git push --tags gitorious master
+</pre>
+* create a release tarball:
+<pre>
+git archive --format=tar --prefix=DrQueue-0.64.4c2/ HEAD | gzip >../drqueue.0.64.4c2.tgz
+</pre>
+
+
+h2. Make the release available to everybody
+
+* upload the tarball and the Changelog (with version number) to http://www.drqueue.org/files/
+
+
+h2. Inform about the new release
+
+* post a new thread in the DrQueue community forums: https://ssl.drqueue.org/cwebsite/drqueue_community/
+* update information on Freshmeat: http://freshmeat.net/projects/drqueue
+* inform BlenderNation and ask them to add a news entry: http://www.blendernation.com/
+* post a new thread on Blender Artists: http://blenderartists.org/forum/
+* post a new thread on Blender community forums: http://www.blender.org/forum/
+* inform distribution package maintainers
+** Gentoo: Sebastian Pipping (sping AT gentoo.org)
+** Debian: David Martínez Moreno (ender AT debian.org)
+** Ubuntu: Ubuntu MOTU Developers (ubuntu-motu AT lists.ubuntu.com)
+** Mandriva: Antoine Ginies (aginies AT mandriva.com)
+** Mac OSX: Macports developers (http://www.macports.org) 
+* inform renderer developers
+** Aqsis: Paul Gregory (pgregory AT aqsis.org)
+** 3Delight: DNA Research (info AT 3delight.com)
+** Pixie: Okan Arikan (okan AT cs.utexas.edu)

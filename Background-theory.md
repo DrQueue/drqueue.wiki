@@ -1,4 +1,4 @@
-h1. [[Documentation#Basic-information-read-this|Basic Information]] / Background Information
+h1. [[Home#Basic-information-read-this|Basic Information]] / Background Information
 
 !DrQueue_Overview.png!
 

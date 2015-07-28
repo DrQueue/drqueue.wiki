@@ -1,0 +1,73 @@
+h1. [[Home]] / Configuration files
+
+The config files are located in DRQUEUE_ETC which typically points to "/usr/local/drqueue/etc".
+
+
+h2. Master configuration file
+
+The master daemon can be configured through the config file "master.conf".
+
+
+h3. Default configuration
+
+<pre>
+#
+# Lines starting with '#' will not be parsed
+# Use the following as examples (without the '#' character)
+# 
+#logs=/path/to/shared/logs
+#tmp=/path/to/shared/tmp
+#db=/path/to/local/db
+#bin=/path/to/local/bin
+#etc=/path/to/local/etc
+#
+</pre>
+
+
+h2. Slave configuration file
+
+The slave daemon can be configured through the config file "slave.conf".
+
+You can add a slave to a specific pool via
+<pre>
+pool=MyPool
+</pre>
+
+
+h3. Default configuration
+
+<pre>
+#
+# Lines starting with '#' will not be parsed
+# Use the following as examples (without the '#' character)
+#
+#logs=/path/to/shared/logs
+#tmp=/path/to/shared/tmp
+#db=/path/to/local/db
+#bin=/path/to/local/bin
+#etc=/path/to/local/etc
+#pool=test1,test2,test3
+#pool=Default:MacOSX
+#
+</pre>
+
+
+h2. Drqman configuration file
+
+The drqman client can be configured through the config file "drqman.conf".
+
+
+h3. Default configuration
+
+<pre>
+#
+# Lines starting with '#' will not be parsed
+# Use the following as examples (without the '#' character)
+# 
+#logs=/path/to/shared/logs
+#tmp=/path/to/shared/tmp
+#db=/path/to/local/db
+#bin=/path/to/local/bin
+#etc=/path/to/local/etc
+#
+</pre>

@@ -1,0 +1,6 @@
+h1. [[Home]] / Useful development tools
+
+* nice Git GUI for Mac OSX: "GitX":http://github.com/brotherbard/gitx
+* advanced replacement for grep: "Ack":http://betterthangrep.com
+
+* create a new Git repository of a subdirectory: http://help.github.com/splitting-a-subpath-to-a-new-repo/

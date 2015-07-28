@@ -1,0 +1,29 @@
+h2. [[Home]] / Continuous builds with Bitten
+
+* *NOTE:* This information is outdated, because we don't use Trac anymore!
+* we use "Bitten":http://bitten.edgewall.org for creating builds automatically from SVN
+* the build status can be viewed at ""Build Status"":https://ssl.drqueue.org/project/build
+* built packages are placed at "[[BR":https://ssl.drqueue.org/files/continuous_builds/]]
+
+
+
+h3. Build slave setup
+
+
+*** install Bitten:
+<pre>
+easy_install http://svn.edgewall.org/repos/bitten/trunk/
+</pre>
+*** create a new user called for example 'buildslave'
+<pre>
+useradd buildslave
+</pre>
+*** create a directory 'workdir' in the home directory of that user
+<pre>
+mkdir /home/buildslave/workdir
+chown buildslave /home/buildslave/workdir
+</pre>
+*** start the Bitten slave daemon:
+<pre>
+su -c "cd; bitten-slave -d workdir -k -i 600 -q -l bitten.log  https://ssl.drqueue.org/project/builds" buildslave
+</pre>

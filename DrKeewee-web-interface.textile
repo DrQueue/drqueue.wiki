@@ -1,0 +1,25 @@
+h1. [[Home]] / DrKeewee Setup
+
+DrKeewee depends on the [[PythonBindingsHowto|python bindinds]] and also on a "working DrQueue installation":http://www.drqueue.org/twiki/bin/view/Main/InstallationManual.
+
+Once you have that set up you can run the web server that is located in _python/DrKeewee/server_
+
+*Before you run the web server remember to set up the environment variables "DRQUEUE_MASTER" and "DRQUEUE_ROOT" _(or any other your configuration might depend on)_.*
+
+Then you can run the web server with something like:
+<pre>
+export DRQUEUE_MASTER=master_computer
+export DRQUEUE_ROOT=/usr/local/drqueue
+cd python/DrKeewee
+./server
+</pre>
+
+This web server *will open port 8088* in the computer you run it and will allow you to see the status of the queue.
+
+So you can type as address in your browser: @http://localhost:8088/@
+
+And then it will look like this:
+
+!DrKeewee.png!
+
+!DrKeewee-2.png!

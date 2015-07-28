@@ -1,4 +1,4 @@
-h1. [[Documentation#Basic-information-read-this|Basic Information]] / Feature List
+h1. [[Home]] / Feature List
 
 * Job priorities
 * Job dependencies

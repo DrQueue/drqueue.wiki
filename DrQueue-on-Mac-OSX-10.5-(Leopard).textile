@@ -1,0 +1,103 @@
+h2. Install [[DrQueue]] on OSX Leopard
+
+
+*** [[DrQueue]] can be installed from source. This requires some dependencies which have to be installed first.
+*** You can also try out a continuous build from https://ssl.drqueue.org/files/continuous_builds .
+
+
+h3. Install [[DrQueue]] from source
+
+*** You need Subversion, GCC, SCons and GTK2 (only for Drqman). Subversion and GCC are already installed in OSX 10.5.
+*** The best way to install the rest of the dependencies is to use "MacPorts":http://www.macports.org/. The documentation can be found "here":http://guide.macports.org/#installing.macports. 
+*** Install SCons and GTK2:
+<pre>
+sudo port install scons
+sudo port install gtk2
+</pre>
+*** If you have problems installing GTK2 you should install "Xquartz":http://xquartz.macosforge.org/ like mentioned "here":http://trac.macports.org/wiki/LeopardProblems.
+*** The old way: Checkout [[DrQueue]] 0.64.x from source with Subversion:
+<pre>
+svn co https://ssl.drqueue.org/svn/branches/0.64.x
+</pre>
+*** The new way: Clone [[DrQueue]] sources with Git:
+<pre>
+git clone https://ssl.drqueue.org/git/drqueue.git
+</pre>
+*** Build [[DrQueue]] with SCons:
+<pre>
+cd 0.64.x
+scons (build with Drqman)
+scons build_drqman=false (build without Drqman)
+</pre>
+*** Install [[DrQueue]] to /usr/local/drqueue:
+<pre>
+sudo scons install
+</pre>
+
+
+h3. Install [[DrQueue]] from continuous build package
+
+
+*** Download a Drqueue build for OSX:
+<pre>
+wget https://ssl.drqueue.org/files/continuous_builds/drqueue-0.64.x-OSX-10.5-x86-latest.tar.gz
+</pre>
+*** Extract the build archive:
+<pre>
+tar -xvzf  drqueue-0.64.x-OSX-10.5-x86-latest.tar.gz
+</pre>
+*** Copy the extracted files to /usr/local/drqueue:
+<pre>
+sudo cp -rv usr/local/drqueue /usr/local/
+</pre>
+
+
+
+h3. Setup the [[DrQueue]] master
+
+
+*** This requires the setup of a NFS or Samba server in OSX. The directories /usr/local/drqueue/log and /usr/local/drqueue/tmp have to be exported to the network (only when running slaves on different machines than the master). *TODO*
+*** Configure needed environment variables:
+<pre>
+export DRQUEUE_ROOT=/usr/local/drqueue
+export DRQUEUE_MASTER=127.0.0.1
+export PATH=$PATH:$DRQUEUE_ROOT/bin
+</pre>
+*** Configure IPC kernel settings like described "here":https://ssl.drqueue.org/project/wiki/LeopardSharedMemory:
+*** Start the master daemon:
+<pre>
+master.Darwin.i386 -o
+</pre>
+
+
+
+h3. Setup a [[DrQueue]] slave
+
+
+*** This requires the setup of a NFS or Samba client in OSX. The directories /usr/local/drqueue/log and /usr/local/drqueue/tmp from the master have to be mounted (only when running slaves on different machines than the master). *TODO*
+*** Configure needed environment variables:
+<pre>
+export DRQUEUE_ROOT=/usr/local/drqueue
+export DRQUEUE_MASTER=IP_FROM_MASTER ('127.0.0.1' when running the slave on the same machine)
+export PATH=$PATH:$DRQUEUE_ROOT/bin
+</pre>
+*** Configure IPC kernel settings like described "here":https://ssl.drqueue.org/project/wiki/LeopardSharedMemory:
+*** Start the slave daemon:
+<pre>
+slave.Darwin.i386 -o
+</pre>
+
+
+
+h3. Universal Binaries
+
+
+*** You can create Universal Binaries when you add this in 'scons.conf': 
+<pre>
+universal_binary = True
+</pre>
+*** When only building without Drqman, everything should build without problems.
+*** When building with Drqman, you will need every dependency built also as universal. You can achieve that by appending to '/opt/local/etc/macports/variants.conf':
+<pre>
++universal
+</pre>

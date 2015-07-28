@@ -1,0 +1,37 @@
+h1. [[Home]] / Getting the sources
+
+
+h2. Release source tarballs
+
+You'll find them at http://drqueue.org/files.
+
+
+h2. Latest development tarballs
+
+There are tarballs built after every commit of changes into the repository. Have a look in http://drqueue.org/files/continuous_builds. 
+
+Source tarballs are called 'drqueue_BRANCH-latest.tar.gz'. 
+
+Binary builds are called 'drqueue_BRANCH_OS_ARCH-latest.tar.gz' (just for development tests, compiled without Drqman). Don't use them for production.
+
+
+h2. Directly from the repository
+
+DrQueue source code is stored on a Git repository. There are different branches available: 'master', '0.64.x', 0.63.x', ... . 
+
+The 0.64.x branch is the place where current development is done. The master branch is frequently synced with the current devlopment branch. Once another branch is started, the master branch will be synced to the new one.
+
+So for example, to download (check out) latest sources of the master branch:
+<pre>
+git clone https://ssl.drqueue.org/git/drqueue.git
+</pre>
+
+If you're running any particular branch (for example 0.64.x) you could then write:
+<pre>
+git checkout -t remotes/origin/0.64.x
+</pre>
+
+Or to download any particular version directly from the repo also:
+<pre>
+git checkout -b 0.64.4c2
+</pre>

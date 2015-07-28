@@ -1,0 +1,104 @@
+h1. Documentation
+
+* [[DrQueueFAQ|DrQueue FAQ]]
+
+
+h2. Basic information (read this!)
+
+* [[BasicTheory|Background theory]]
+* [[FeatureList|List of features]]
+* [[PlannedFeatures|List of planned features (needs to rewritten)]]
+* [[SupportedRenderers|List of supported renderers]]
+* [[SupportedPlatforms|List of supported operating systems]]
+* [[DirectoryStructure|Directory structure]]
+* [[ConfigurationFiles|Configuration files]]
+* [[JobScripts|Job scripts]]
+* [[ScriptGenerators|Job script generators]]
+* [[ScriptTemplates|Job script templates]]
+* [[DrQueueTools|DrQueue tools]]
+
+
+h2. Compiling
+
+* [[GettingTheSources|Getting the DrQueue sources]]
+* [[CompilationHowto|Basic Compilation Howto]]
+
+
+h2.  Extending DrQueue
+
+* [[PythonBindingsHowto|DrQueue Python bindings Howto]]
+* [[RubyBindingsHowto|DrQueue Ruby bindings howto]]
+* [[DrKeeweeHowto|DrKeewee web interface]]
+* [[DrQueueOnRails|DrQueueOnRails web interface]]
+* [[CloudComputing|DrQueue in cloud computing environments]]
+
+
+h2. Setup DrQueue - OS specific configuration information.
+
+* Mac OSX
+** [[DrQueueMacOSX|Compile on Mac OSX 10.4 (Tiger)]]
+** [[OSXTiger|Run on Mac OSX 10.4 (Tiger)]]
+** [[OSXLeopard|DrQueue on Mac OSX 10.5 (Leopard)]]
+* Windows
+** [[WindowsCompilationHowto|Windows XP howto]]
+** [[DrQueueWindows|Windows]]
+* Linux
+** [[ImpatientsIntro|Linux - JamieB]]
+** [[CentOSSetupGuide|Setup guide for CentOS]]
+** "DrQueue on Ubuntu 11.10":https://joshuaandrewjackson.wordpress.com/2012/01/14/drqueue-blender-render-farm/
+
+
+h2. Setup DrQueue - Application specific information 
+
+* Blender
+** [[DrQueueBlender|Using DrQueue with Blender]]
+** "Mandriva, Blender and DrQueue":http://iggi.mandriva.com/ch21.html
+** "Blender GUI and tutorials for Linux and Python bindings":http://wizzard.sin.khk.be/tutors
+* Houdini
+** "Houdini and DrQueue (by Martian Labs)":http://martian-labs.com/martiantoolz/htmldocs/drqueue/
+
+
+h2. Setup DrQueue - Beyond the basics
+
+* [[SingleFrameDistribution|Single frame distributed rendering]]
+* "Cross-platform rendering howto":http://www.jairwin.com/content/DRQCP/
+* [[Using_EC2_with_DrQueue|Using Amazon Web Services with DrQueue]]
+
+
+h2. Developers
+
+* [[CodeDocumentation|Documentation about the source code]]
+* [[ContinuousBuilds|Continuous builds with Bitten (old, used together with Trac)]]
+* [[GitMigration|Migration from Subversion to Git for source versioning]]
+* [[CreateReleases|How to create DrQueue releases]]
+* [[CodeComponents]] & [[CodeDocumentationToc]]
+* [[BugHunting|Bug hunting]]
+* [[Connecting_Blender_25_to_DrQueue|Connecting Blender 2.5 to DrQueue]]
+* [[UsefulDevTools|Useful development tools]]
+
+
+h2. Documentation on other languages
+
+* [[DocSpanish|Spanish]]
+* [[DocPortuguese|Portuguese]]
+* [[DocGerman|German]]
+* [[DocItalian|Italian]]
+* [[DocFrench|French]]
+* [[DocDutch|Dutch]]
+* [[DocRussia|Russian]]
+
+
+h2. Other External Links
+
+* "DrQueue on Wikipedia":http://en.wikipedia.org/wiki/Drqueue
+* https://www.linux-magazine.com/issue/52/Brave_GNU_World.pdf
+* http://en.wikibooks.org/wiki/Blender_3D:_Noob_to_Pro/FAQ
+* "Blender GUI":http://wizzard.sin.khk.be/tutors/dq_bl_gui.html
+* "Elephants Dream":http://en.wikipedia.org/wiki/Elephants_dream
+* "DrQueue in Russia":http://blender-ru.blogspot.com
+
+
+h2. Older but still helpful docs
+
+* "OS X Drqueue 0.5 - Shawnnparr":http://www.shawnparr.com/articles/drqueue_0_50_install_mac_os_x
+

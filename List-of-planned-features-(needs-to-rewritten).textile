@@ -1,0 +1,16 @@
+h1. [[Documentation#Basic-information-read-this|Basic Information]] / Planned Features
+
+
+
+h2. Short term
+
+
+* drop-in modularity for engines and jobscripts, not requiring modification of libdrqueue. Give a standard interface. Python.
+* "Blender":http://blender.org/ only python slave.
+* "K-3D":http://k-3d.org/ integration.
+
+
+h2. Middle term
+
+
+There are many advanced features geared towards standard open/easy customizations. Integrating native interfaces, web interfaces, strong authentication, caching, specific modules for different rendering engines, integration in all major interfaces (job control from inside the 3d/video application), production pipeline tools (for bigger VFX houses) and many other features, *never forgetting that we are talking about a mission critical tool, involving many steps in the production pipeline and maintaining the best balance between usability for the real people using it directly, and the highest standards that such a tool requires, in terms of high-availability, power, openness and customization options for all different environments*.

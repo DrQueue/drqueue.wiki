@@ -1,0 +1,5 @@
+h1. [[Home]] / Code and Development Documentation
+
+
+This documents are meant to serve as a tool to give some basic insight on the existing code and organization, as well as for some of the features that are under development.
+

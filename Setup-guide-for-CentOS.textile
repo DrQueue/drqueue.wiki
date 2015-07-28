@@ -1,0 +1,462 @@
+h1. [[Home]] / Setup DrQueue / CentOS setup guide
+
+
+h2. Install the base system
+
+# Boot from your first CentOS 5.4: CD (CD 1) or the CentOS 5.4: DVD. Press <ENTER> at the boot prompt.
+# It can take a long time to test the installation media so we skip this test by hitting tab and enter. The welcome screen of the CentOS installer appears. Click on Next.
+# Choose your language next. 
+<pre>english</pre>
+# Select your keyboard layout. 
+<pre>US</pre>
+# I'm installing CentOS 5.4: on a fresh system, so I answer Yes to the question Would you like to initialize this drive, erasing ALL DATA?
+Now we must select a partitioning scheme for our installation. For simplicity's sake I select Remove linux partitions on selected drives and create default layout. This will result in a small /boot and a large / partition as well as a swap partition. Then I hit Next. Answer the following question (Are you sure you want to do this?) with Yes.
+# On to the network settings. The default setting here is to configure the network interfaces with DHCP, but we are installing a master, so static IP addresses are important... Click on the Edit button at the top right.
+# In the window that pops up uncheck Use dynamic IP configuration (DHCP) and Enable IPv6 support and give your network card a static IP address (in this tutorial I'm using the IP address 192.1:68.1:.100 for demonstration purposes) and a suitable netmask (e.g. 255.2:55.2:55.0; if you are not sure about the right values, http.//www.subnetmask.info might help you).
+# Set the hostname manually, e.g. Master, and enter a gateway (e.g. 192.1:68.1:.1:) and up to two DNS servers (e.g. 68.1:80.1:31.1:6 and 68.1:42.2:55.1:6). **From this point this will appear as [SERVER NAME] in later text.**
+# Choose your time zone. 
+<pre>Chicago</pre>
+# Give root a password. *something alpha numeric* 
+
+
+h2. Configure our setup 
+
+# On the install menu, don't check Packages from CentOS Extras. Then check Customize now, and click on Next.
+# Now we must select the package groups we want to install. Select Gnome Desktop, Editors, Text-based Internet, Development Libraries, Development Tools, MySQL Database, Server Configuration Tools, Web Server, Base, and System Tools (unselect all other package groups) and click on Next.   
+# When the installer finishes checking, click on Next to start the installation.
+# The hard drive will be formatted, and the installation begins. This will take a few minutes.
+# When the installation is complete, and you can remove your CD or DVD from the computer and reboot it.
+# After the reboot, you will see a Setup agent screen. Select Firewall configuration and disable it.
+# SELinux is a security extension of CentOS that should provide extended security. You don't need it, so disable it. Hit yes when prompted.
+# Create one new user account for drqueueonrails. 
+# Click forward on sound.  it wont really matter much.
+# Leave the Setup Agent by selecting Exit.
+# Your system will now reboot.  Login as drqueueonrails. Click on system and go to Preferances when you get to a desktop. 
+# Go to remote desktop. Make sure there is a check for sharing to allow remote desktop and allow users to control the desktop.
+# Now go to System at the top menu. Then go to administration and finally login. On the users tab. Put a check in include all users from /etc/passwd.  On the remote tab set it to same as local. Then go to security and enable auto login. Set drqueueonrails as the login. Reboot the system so that your changes can be applied.
+# Connect with SSH to [SERVER] using a terminal on another station: 
+<pre>
+ssh 192.1:68.1:.XXX (XXX will be the IP you set the server to) 
+</pre> 
+
+
+h2. Create users
+	
+# Using a terminal on another station, shell into the master system. Use the username and the password you created in step 1.8: 
+<pre>
+ssh drqueueonrails@192.168.1.100
+[PASSWORD]
+su
+[PASSWORD]
+</pre>
+# Create user accounts for anyone that needs access. 
+<pre>adduser -m [YOU]</pre>	
+# Create passwords for the user accounts you just created. 
+<pre>
+passwd [YOU]
+</pre>
+# Make sure users have admin access. You can do this by editing the /etc/group file, and adding users to the wheel group. Save your changes by hitting control+x.	
+<pre>
+nano /etc/group
+wheel:x:10:root,drqueueonrails,[username]
+</pre>
+
+
+h2. Adjust hosts file
+
+# We edit /etc/hosts. Make it look like this. Type vi /etc/hosts to begin editing. **REMEMBER [SERVER NAME] is a specific name, like farmer101 or master.**
+<pre>
+# Do not remove the following line, or various programs
+# that require network functionality will fail.
+127.0.0.1:  localhost.localdomain localhost [SERVER NAME].example.com [SERVER NAME]
+192.1:68.1:.1:00  [SERVER NAME].example.com [SERVER NAME]
+::1  localhost6.localdomain6 localhost6
+</pre>
+
+
+h2. Install some software
+
+# First we import the GPG keys for software packages, so we type:  
+<pre>
+rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY*
+</pre>
+# You need to install an additional RPM  
+<pre>
+rpm -Uhv http://apt.sw.be/redhat/el5/en/i386/RPMS.dag/rpmforge-release-0.3:.6:-1.el5.rf.i386.rpm
+rpm -Uhv http://apt.sw.be/redhat/el5/en/i386/RPMS.dag/rpmforge-release-0.5.1-1.el5.rf.i386.rpm
+</pre>
+# We need to create an additional repo file for some additional software the farm will need. 
+<pre>
+nano /etc/yum.repos.d/epel.repo
+</pre>
+# Now that we have a file open, we paste the new repo location and save it.  
+<pre>
+[epel]
+name=Extra Packages for Enterprise Linux 5 - $basearch
+#baseurl=http://download.fedoraproject.org/pub/epel/5/$basearch
+mirrorlist=http://mirrors.fedoraproject.org/mirrorlist?repo=epel-5&arch=$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL
+</pre>
+# And we grab the RPM key
+<pre>
+cd /etc/pki/rpm-gpg
+wget http://fr.rpmfind.net/linux/EPEL/RPM-GPG-KEY-EPEL 
+</pre>
+# Update our existing packages on the system:
+<pre>
+yum -y update
+</pre>
+# Now we install some software packages that are needed later on. While you are in the shell paste the following command to your terminal:  
+<pre>
+yum -y install wget bzip2 unzip zip nmap openssl lynx ncftp gcc gcc-c++ httpd httpd-devel mysql-server pkgconfig php php-devel php-gd php-imap php-ldap php-xml php-xmlrpc curl curl-devel perl-libwww-perl libxml2 libxml2-devel mod_python ntp gtk2-devel gtk2 python-devel swig scons tcsh pygtk2-devel pkgconfig vnc-server fuse fuse-ntfs-3g gnome-session ImageMagick mod_xsendfile blender
+
+reboot
+</pre>
+
+
+h2. Create shares and resources
+
+# We are going to start by building the share. You need this to put the DrQueue software someplace reachable. To do that we need to create a folder. Switch over to super user and we can get started. 
+<pre>
+mkdir /mnt/shared
+</pre> 
+# Once thats done we can mount the drive to its share, later. Lets move on to some other fun stuff. 
+
+
+h2. Enable packet forwarding on the master
+
+# Login as the root user. Open /etc/sysctl.conf file
+<pre>
+vi /etc/sysctl.conf
+</pre>
+# Add the following line to enable packet forwarding for IPv4:
+<pre>
+net.ipv4.conf.default.forwarding=1
+</pre>
+# Save and close the file. Restart networking:
+<pre>
+service network restart
+</pre> 
+# To share network connection via eth1, enter the following rule at command prompt (following useful for ppp0 or dial up connection):
+<pre>
+service iptables stop
+iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+service iptables save
+service iptables restart
+</pre>
+
+
+h2. Ruby On Rails install 
+
+# The first thing we need to do is add the ruby to the repository. to do that we edit the yum.repos.d.
+<pre>
+nano /etc/yum.repos.d/rubyworks.repo
+</pre>
+# Insert this text into your new rubyworks.repo.
+<pre>
+# Link file for RubyWorks yum repository
+# Place this file in /etc/yum.repos.d
+
+[rubyworks]
+name=RubyWorks
+baseurl=http://rubyworks.rubyforge.org/redhat/$releasever/RPMS/$basearch
+enabled=1
+gpgcheck=1
+gpgkey=http://rubyworks.rubyforge.org/RubyWorks.GPG.key
+priority=1
+</pre> 
+# Now we need to install the ruby components that will run the rails. So we type the following command. 
+<pre>
+yum -y install ruby ruby-devel ruby-libs ruby-irb ruby-rdoc ruby-mysql
+</pre> 
+# RubyOnRails has to have a few more things.  Like rails. To install rails we need to install gems.  RubyGems is the equivilant of apt-get or yum for RubyOnRails. We install it like so. 
+<pre>
+cd /usr/src
+wget http://rubyforge.org/frs/download.php/60718/rubygems-1.3.5.tgz
+</pre> 
+# Once downloaded you need to open it up to see whats inside. 
+<pre>
+tar -zxf rubygems-1.3.5.tgz
+</pre>
+# Now lets get this thing installed and compiled. The process takes a while to complete so you need to be patient with this. 
+<pre>
+cd rubygems-1.3.5
+ruby setup.rb
+</pre>
+# Alright.  Now you are going to need some source files for your rubygems. Lets tell ruby where they are. 
+<pre>
+gem sources -a http://gemcutter.org
+gem sources -a http://gems.rubyforge.org
+gem sources -a http://gems.github.com
+gem update --system
+</pre>
+# Wow, that was time consuming. But we arent done. Now we can install our required components. These take time too. Go get some coffee. 
+<pre>
+gem install rails 
+gem install ruby-net-ldap
+gem install rmagick 
+gem install mislav-will_paginate
+gem install mongrel
+</pre>
+
+				
+h2. MySQL setup 
+
+# To set a password for the user root (otherwise anybody can access your MySQL database!). Run the following:
+**[yourrootsqlpassword] is what you set as a password**. 
+WRITE IT DOWN. Few things are as annoying as looking for a lost MySql Password. 
+<pre>
+mysqladmin -u root password [yourrootsqlpassword]
+mysqladmin -h server1.example.com -u root password [yourrootsqlpassword]
+</pre>
+# We need databases in MySql.
+<pre>
+mysql -u root -p 
+</pre>
+#You will be prompted for your password that you just entered. After you put that in you will get the 'Welcome to MySql' banner. Now you can make a database. Type the following:  
+<pre>
+CREATE DATABASE renderdata; 
+CREATE USER 'drqueueonrails'@'localhost' IDENTIFIED BY PASSWORD '[userpassword]';
+</pre>
+# This is your database. Write it down!. You are going to need this alot. Now you have to create a user that going to use the database. So we type the following and create a user and give access at one time. **Remember '[]' is variable data**
+<pre>
+GRANT ALL ON *.* TO '[USER]'@'localhost' IDENTIFIED BY '[PASSWORD]';
+</pre>
+ 
+
+h2. Startup links 
+
+# We create the system startup links for Apache (so that Apache starts automatically whenever the system boots) and start the Apache server:
+<pre>
+/sbin/chkconfig --levels 235 httpd on		
+/etc/init.d/httpd start
+</pre>
+# Then we create the system startup links for MySQL (so that MySQL starts automatically whenever the system boots) and start the MySQL server:
+<pre>
+/sbin/chkconfig --levels 235 mysqld on
+/etc/init.d/mysqld start
+</pre>
+
+
+h2. Create Additional Resources
+
+# Alright then, you have your master system. Its going to be the showcase of your work. It is going to be the 'Face-Man'. Now we need to get the 'lackeys' that are going to be the real workhorses created. To this end we are goingh to repeat Section Steps 1.00: through 7.00: for every system that we intend to use as a slave. Point of note.  You will need one system that is going to act as that shared resource we mentioned in Section 7.00:.  So, go do that and get back to me when you are done.  One more thing.  Besure to set the individual hostname for each render node, ie: farmer101, farmer102, etc.
+
+# So the slaves are created. We can mount the drive to its share. This is going to be an instrumental part of what we are doing. Just about everything we do is going to do is going to be from this shared resource. Because I have twenty-one systems I am going to use the last one as a share.  
+<pre>
+ssh [username]@192.1:68.1.121
+[password for [username]]
+su
+[password for root]
+mkdir /mnt/shared 
+</pre>
+# There will be an export file needed to make your shares work. Go to /etc, and you will need to nano the exports file. Once it it open you need to add every machine that will need access to this share.  Like so,  
+<pre>
+nano /etc/export
+</pre>
+# List each machine you wish to have connect to the share.  		
+<pre>
+/mnt/shared/	192.168.1.100(rw) 192.168.1.101(rw) 192.168.1.102(rw) etc...
+</pre> 
+# OR you can cover a whole subnet with; 
+<pre>
+/mnt/shared 192.168.1.0/255.255.255.0(rw)
+</pre>
+# Either of these will make it so that your systems will be able to connect to the shared drive/resource when it is available. 
+# After we have a matching directory on our Master, the slaves and our resource system.  So now we need to go back to our master. You can ssh to the entire farm network if you did it right. Actually this is a good test of your system.  You will need to network to every machine from the master to do this next step. We are going to mount the shared resource. As root you need to mount the share. 
+<pre>
+mount 192.168.1.121:/mnt/shared /mnt/shared
+</pre>
+# In order to make this permanant you need to edit the fstab and add the following.  
+<pre>
+192.168.1.121:/mnt/shared /mnt/shared nfs rw,hard,intr 0 0
+</pre>
+
+ 
+h2. Setup master and slaves
+
+# Now we need to tell the machines what they are going to do.  We have to set the enviromentals and the startups for the systems to run the farm. To that end we need to edit the bashrc on all of the machines. While logged in as root we are going to do an edit. Once in the bashrc you need to past in your enviromentals. This will tell each machine who's incharge and where find him.
+<pre>
+PATH=${PATH}:/mnt/shared/drqueue/bin
+export PATH
+
+export DRQUEUE_ROOT=/mnt/shared/drqueue
+export DRQUEUE_MASTER=192.168.1.100
+</pre>
+# We will also need to edit the rc.local also. This is going to tell every machine to start the farm engines automatically.  To do the we need to get into the /etc/rc.local.   Once you nano into it, paste in your parameters. Oh, and dont restart yet. We need to wait a bit.  
+<pre>
+PATH=${PATH}:/mnt/shared/drqueue/bin
+export PATH
+
+export DRQUEUE_ROOT=/mnt/shared/drqueue
+export DRQUEUE_MASTER=192.168.1.100
+
+/mnt/shared/drqueue/bin/slave
+</pre>
+# The rc.local for the master is different. This is going to tell every machine to start the master engine automatically.  To do the we need to get into the /etc/rc.local.   Once you nano into it, paste in your parameters. Again dont restart it yet. 
+<pre> 
+PATH=${PATH}:/mnt/shared/drqueue/bin
+export PATH
+
+export DRQUEUE_ROOT=/mnt/shared/drqueue
+export DRQUEUE_MASTER=192.168.1.100
+
+/mnt/shared/drqueue/bin/master &
+</pre>
+
+
+h2. DrQueue setup and install 
+
+# Mmmmm..  Looks good so far. Now lets get to our main point. Install the DrQueue. You need to shell out to the resource system. In our example its 192.68.1.121
+<pre>		
+ssh [USER]@192.168.1.121
+[PASSWORD]
+su
+[PASSWORD]
+cd /usr/src
+wget http://www.drqueue.org/files/drqueue.0.64.3.tgz
+tar -xzf drqueue.0.64.3.tgz
+cd /drqueue-0.64.3
+scons PREFIX=/mnt/share install
+cd python
+python setup.py install
+</pre>
+# Drqueue will have to have Master and slave configs that tell the renderfarm where to find things.  firste we edit the master.conf, then the slave and finally the drqman.conf. 
+<pre>
+#Master Config
+logs=/mnt/shared/drqueue/logs
+tmp=/mnt/shared/drqueue/tmp
+db=/mnt/shared/drqueue/db
+bin=/mnt/shared/drqueue/bin
+etc=/mnt/shared/drqueue/etc		
+
+#Slave Config 
+logs=/mnt/shared/drqueue/logs
+tmp=/mnt/shared/drqueue/tmp
+pool=[POOLNAME]
+pool=Default:Linux
+#logs=./logs
+#tmp=./tmp
+
+#Drqman Config
+logs=/mnt/shared/drqueue/logs
+tmp=/mnt/shared/drqueue/tmp
+db=/mnt/shared/drqueue/db
+</pre>
+
+
+h2. Restarts and Ruby bindings
+
+# DrQueue is installed. Now we need to install the ruby bindings. This will be a little complicated. Hang on tight and we can get through this. Switch over to the drqueueonrails user.
+<pre>
+su drqueueonrails
+[PASSWORD]
+gem update --system
+cd /home/drqueueonrails
+gem install --install-dir /home/drqueueonrails DrQueueRubyBindings
+</pre>
+# We will need to setup some environment variables and some database varilbles also. So we nano our database.yml first, and set our points.
+<pre>
+nano /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/config/database.yml 
+		
+development:
+adapter: mysql
+database: renderdata
+username: drqueueonrails
+password: [userpassword]
+</pre>
+# Then we save that and edit our environment.rb to fit our needs. NOTE: I am disabling LDAP and Https because I dont use it.  You are free to use it if you want but, I cant help you there.   
+<pre>
+nano  /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/config/environment.rb
+# DrQueue variables
+ENV['DRQUEUE_MASTER'] ||= '192.168.1.150'
+ENV['DRQUEUE_TMP'] ||= '/mnt/shared/drqueue/tmp'
+ENV['DRQUEUE_ETC'] ||= '/mnt/shared/drqueue/etc'
+ENV['DRQUEUE_LOGS'] ||= '/mnt/shared/drqueue/logs'
+
+# LDAP variables
+#ENV['LDAP_TREEBASE'] ||= "dc=mydomain, dc=de"
+#ENV['LDAP_HOST'] ||= "SERVER"
+#ENV['LDAP_PORT'] ||= "389"
+#ENV['LDAP_FILTER'] ||= "uid"
+#ENV['LDAP_ATTRS'] ||= "mail,cn"
+
+# protocol for webserver (HTTP, HTTPS)
+ENV['WEB_PROTO'] ||= "http"
+</pre>
+# Setup the webpage to see the DrQueue interface in your httpd.conf.  This way you can add jobs to the farm. You will need to nano your httpd.con and do some editing. 
+<pre>
+nano /etc/httpd/conf/httpd.conf
+</pre>
+#Paste in the parameters for the website. Use something like this. 
+<pre>
+<VirtualHost *:80>
+    ServerAdmin webmaster@dummy-host.example.com
+    DocumentRoot /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/
+    ErrorLog logs/drqueueonrails-error_log
+    CustomLog logs/drqueueonrails-access_log common
+
+    <Directory /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/>
+	  Options +FollowSymLinks
+	  Options +SymLinksIfOwnerMatch
+	  AllowOverride All
+    </Directory>
+
+    RewriteEngine On
+
+    ProxyPass /images !
+    ProxyPass /stylesheets !
+    ProxyPass /player !
+    ProxyPass /javascripts !
+    ProxyPass /upload !
+
+    Alias /images /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/images
+    Alias /stylesheets /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/stylesheets
+    Alias /player /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/player
+    Alias /javascripts /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/javascripts
+    Alias /upload /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/DrQueueOnRails/public/upload
+
+    ProxyPass / http://127.0.0.1:3000/
+    ProxyPassReverse / http://127.0.0.1:3000/
+    ProxyPreserveHost on
+    ProxyRequests Off
+
+    RequestHeader set X_FORWARDED_PROTO 'http'
+</VirtualHost>
+</pre>
+# Almost there. In order for the DrQueue on rails to run it has to be started.  So we need to edit our rc.local. Add this to the bottom of it.  This way everytime the system reboots it will auto-start the DrQueue web interface.
+<pre>
+export DRQUEUE_ETC=/etc/drqueue
+export DRQUEUE_TMP=/mnt/share/drqueue/tmp
+export DRQUEUE_MASTER=192.168.1.100
+cd /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/
+mongrel_rails start -d
+</pre>
+
+
+h2. Modify DrQueueOnRails
+
+# We have to make a small modification. The webface is going to need to be able to find a file so lets make it easy. make sure you do this as root. 
+<pre>
+cp /home/drqueueonrails/gems/DrQueueRubyBindings-0.2/ext/0.64.x/etc/blender_sg.py /mnt/render/drqueue/etc/
+</pre>
+# Also a little thing I found is that the web interface needs something extra. It need access to the tmp folder. 
+<pre>
+chmod -R drqueueonrails:drqueueonrails tmp/
+</pre>
+
+
+h2. Look at your work  
+
+# Now that you have reached this stage we are ready for the final part. You are going to have to shell to every machine in your farm from the master and restart them. Yes they have power buttons you can reach, but you need to do it this way. Shelling into each box from the master ensures you will know if something/someone is down. So shell to every system and restart them.  Then restart your master. 
+# Go to a different machine and open a VNC-Viewer. You are going to connect to the master with it and see whats going on. Make sure you know the IP of the master. The digit after the colon is a desktop number. Since we are using a default login we are setting ourselves to desktop '0'. Like this. 
+<pre>
+vncviewer 192.168.1.100:0
+</pre> 
+# Once you log into the desktop of the master load up a browser.  Go to http://localhost:3000. You should get a DrQueue Web Interface.  When you get the interface login with demo:demo.  Try it out. Look around at your work. You did it.  
+
+  
+

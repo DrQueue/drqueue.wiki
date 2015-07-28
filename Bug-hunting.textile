@@ -1,0 +1,18 @@
+h1. [[Home]] / Bug hunting
+
+h2. Build DrQueue with compiler warnings
+
+Enabling warning messages while compiling can help to find parts of code where something could be broken. To enable warnings for SCons, add the following option:
+
+<pre>
+scons enable_warnings=1 
+</pre>
+
+This will add the compiler options "-Wall" and "-Wextra" to every compile step.
+
+
+h2. Search for messages pointing to problems/ideas/missing features
+
+<pre>
+ack FIXME *
+</pre>

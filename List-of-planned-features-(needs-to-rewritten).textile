@@ -1,4 +1,4 @@
-h1. [[Documentation#Basic-information-read-this|Basic Information]] / Planned Features
+h1. [[Home]] / Planned Features
 
 
 

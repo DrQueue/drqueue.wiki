@@ -1,0 +1,57 @@
+h1. [[Home]] / Compilation Notes
+
+*Note: These instructions refer to version 0.64.x*
+
+So you have the [[GettingTheSources|sources]] and want to compile...
+
+Make sure you have all [[DependenciesList|dependencies]] installed also for your platform. (development libraries, etc...).
+
+[[DrQueue]] uses SCons for building and installing the main tools, and the python setuptools module for the python bindings.
+
+
+h2. Preparations
+
+* make sure that /bin/sh points to /bin/bash
+
+
+h1. Compile/Build
+
+
+Edit the file *"scons.conf"* and point PREFIX to your default install location. The resulting path would be _"$PREFIX/drqueue"_. The default value is _/usr/local_.
+
+<pre>
+$ scons 
+... compiling ...
+</pre>
+
+
+h1. Install
+
+
+You need superuser privileges for this. 
+<pre>
+$ sudo scons install
+</pre>
+
+Alternatively you can set the PREFIX value on the command line:
+
+<pre>
+$ sudo scons PREFIX=/opt install
+</pre>
+
+
+
+h1. Cleaning/Uninstall
+
+
+To clean built binaries:
+
+<pre>
+$ scons -c
+</pre>
+
+To remove installed files:
+
+<pre>
+$ sudo scons install -c
+</pre>

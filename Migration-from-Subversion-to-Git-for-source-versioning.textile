@@ -1,0 +1,59 @@
+h1. [[Home]] / Migration from Subversion to Git
+
+* we migrated the source code versioning from Subversion to Git
+
+* this gives us some advantages:a
+ - easy replication (cloning) of code repositories 
+ - avoids Subversion server as single point of failure
+ - nicer branching and merging
+ - more agile development
+
+h2. Available Git repositories
+
+* Main DrQueue development
+ - clone URL: https://ssl.drqueue.org/git/drqueue.git
+ - Web browser access: https://ssl.drqueue.org/gitweb/drqueue.git
+
+* DrQueue Ruby bindings development
+ - clone URL: https://ssl.drqueue.org/git/drqueue-rubygem.git 
+ - Web browser access: https://ssl.drqueue.org/gitweb/drqueue-rubygem.git 
+
+h2. Work with the DrQueue Git sources
+
+* clone repository:
+<pre>
+git clone https://ssl.drqueue.org/git/drqueue.git
+</pre>
+
+* list branches:
+<pre>
+git branch -a
+</pre>
+
+* see status of cloned repo:
+<pre>
+git status
+</pre>
+
+* see commit log of cloned repo:
+<pre>
+git log
+</pre>
+
+h2. Push commits to a remote branch
+
+* checkout remote branch:
+<pre>
+git checkout -t remotes/origin/0.64.x
+</pre>
+
+* do your changes and commit them to your local branch
+
+* push local branch to remote branch:
+<pre>
+git push origin 0.64.x
+</pre>
+
+h2. Official Git mirror
+
+* have a look at http://gitorious.org/drqueue-mirrors

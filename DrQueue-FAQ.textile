@@ -1,4 +1,4 @@
-h1. [[Documentation]] / DrQueue FAQ
+h1. [[Home]] / DrQueue FAQ
 
 
 Here you can find answers to some of the most frequently asked questions about [[DrQueue]]. 

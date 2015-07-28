@@ -1,0 +1,108 @@
+h1. [[Home]] / Connecting Blender 2.5 to DrQueue
+
+h2. Motivation
+
+* Blender 2.5 will be released soon (see http://www.blender.org/development/release-logs/blender-250/)
+* DrQueue could get a lot more users if workflow from Blender would be smooth
+* Blender would need a plugin to act as a DrQueue client (job submitter/controller)
+
+h2. Problems
+
+* Blender 2.5 uses Python 3.1 which is incompatible to Python 2.x code
+* easy way of installation is required for users
+
+h2. Assumptions
+
+* The following package installation methods apply to Macports on Mac OSX. 
+
+h2. Making DrQueue Python bindings compatible with Python 3
+
+* install Python 3.1
+<pre>
+sudo port install python31
+</pre>
+* install new version of Setuptools for Python 3 (see http://pypi.python.org/pypi/distribute)
+<pre>
+curl -O http://python-distribute.org/distribute_setup.py
+python3.1 distribute_setup.py
+</pre>
+* SWIG with support for Python 3 (use swig version > 1.3)
+<pre>
+sudo port install swig swig-python
+</pre>
+* fix python directory in DrQueue sources
+<pre>
+cd ~drqueue-git-clone/python
+rm ez_setup.py*
+patch -p1 < python_3.1_bindings.patch
+</pre>
+
+h2. Install Blender 2.5 beta
+
+* taken in short from http://wiki.blender.org/index.php/Dev:2.5/Doc/Building_Blender/Mac
+* checkout Blender sources
+<pre>
+cd ~
+mkdir blender-svn
+cd blender-svn
+svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/blender
+</pre>
+* checkout dependencies 
+<pre>
+mkdir lib
+cd lib
+svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/lib/darwin-9.x.universal
+</pre>
+* configure Blender
+<pre>
+cd ~/blender-svn/blender
+cp config/darwin-config.py user-config.py
+</pre>
+* edit user-config.py
+<pre>
+...
+MACOSX_ARCHITECTURE = 'x86_64'
+...
+WITH_BF_GAMEENGINE=False
+...
+</pre>
+* build Blender
+<pre>
+python scons/scons.py -j 2
+</pre>
+
+h2. Build Blender 2.5 extension
+
+* see @~/blender-svn/build/darwin/bin/blender.app/Contents/MacOS/.blender/scripts/io/engine_render_pov.py@ as an example
+* basic functionality:
+** create job through render controls
+** give feedback about job status (poll job status on master)
+* properties to recycle:
+** render mode (image or animation)
+** dimensions (output resolution, number of frames, start frame, stop frame)
+** extra options (anti-aliasing, layers, motion blur, shading)
+* new properties:
+** job name
+** status indicator
+** start/stop button
+
+h2. Install DrQueue Blender 2.5 extension
+
+* build and install new Python 3 bindings
+<pre>
+cd ~drqueue-git-clone/python
+python3.1 setup.py build
+sudo python3.1 setup.py install
+</pre>
+* install DrQueue bindings module into Blender's Python instance
+<pre>
+cp -rv /opt/local/Library/Frameworks/Python.framework/Versions/3.1/lib/python3.1/\
+site-packages/drqueue-0.64.3-py3.1-macosx-10.6-universal.egg/drqueue ~/blender-svn/\
+build/darwin/bin/blender.app/Contents/MacOS/.blender/python/lib/python3.1/site-packages/
+</pre>
+* install DrQueue Blender plugin (yet to be written)
+<pre>
+cp ~drqueue-git-clone/contrib/Blender/engine_render_drqueue.py ~/blender-svn/\
+build/darwin/bin/blender.app/Contents/MacOS/.blender/scripts/io/
+</pre>
+

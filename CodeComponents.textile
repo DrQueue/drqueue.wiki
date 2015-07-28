@@ -1,0 +1,39 @@
+h1. [[Home]] / Main Components
+
+[[DrQueue]] depends on several components, some of which are provided by itself while some others aren't.
+
+Following you'll find the list of components provided and not provided by itself. In the page [[CodeComponentRelations|CodeComponentRelations]] you'll find information about how they do relate to each other.
+
+
+h2. [[DrQueue]] provided
+ 
+
+
+h3. Libraries
+
+* [[libdrqueue|libdrqueue]]
+
+
+h3. Daemons
+
+* [[master|master]]
+* [[slave|slave]]
+
+
+h3. Clients
+
+* [[drqman|drqman]] (gui)
+* [[sendjob|sendjob]]
+* python scripts _(todo: place pointer to python wiki page)_
+* many other minor binary tools (cjob,
+
+
+h2. Not-provided by [[DrQueue]]
+
+
+[[DrQueue]] relies on every system resource it can in order to avoid 'reinventing the wheel'. That includes:
+
+* network filesystems (nfs,samba,appletalk or any other available for you)
+*** category [[ExternalData]] depends most probably on these resources on your setup.
+* base system tools (shells like bash or tcsh and many other command line utilities)
+* if you use python, then a python installation

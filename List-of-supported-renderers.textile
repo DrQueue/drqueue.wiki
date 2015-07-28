@@ -1,0 +1,26 @@
+h1. [[Home]] / Supported Rendering Engines
+
+h2. Free Rendering Engines
+
+* "Aqsis":http://www.aqsis.org
+* "Blender":http://www.blender3d.org
+* "LuxRender":http://www.luxrender.net/
+* "Pixie":http://www.renderpixie.com/
+
+h2. Commercial Rendering Engines 
+
+* "3Delight":http://www.3delight.com/
+* "After Effects":http://www.adobe.com/products/aftereffects/
+* "Lightwave":http://www.newtek.com/lightwave/
+* "Maya":http://usa.autodesk.com/adsk/servlet/pc/index?siteID=123112&id=13577897
+* "Mental Ray":http://www.mentalimages.com/products/mental-ray.html
+* "Nuke":http://www.thefoundry.co.uk/
+* "Shake":http://www.apple.com/shake/
+* "Softimage XSI":http://usa.autodesk.com/adsk/servlet/pc/index?siteID=123112&id=13571168
+* "Mantra/Houdini":http://www.sidefx.com/
+* "Terragen":http://www.planetside.co.uk/
+* "Turtle":http://www.illuminatelabs.com/products/turtle
+
+h2. No longer supported
+
+* BMRT

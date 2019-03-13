@@ -1,0 +1,1 @@
+if I submit a job using drqman and the job neads some pictures to render,then how the pictures upload to master?
